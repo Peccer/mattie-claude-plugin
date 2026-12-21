@@ -1,6 +1,6 @@
 ---
 name: plan-with-friends
-description: Plan a meet-up with a group of friends through Mattie - find a time everyone can make, read calendar screenshots the user shares, and split the costs afterwards. Use when the user wants to find a moment with friends, asks who can make it, shares a screenshot of a calendar for an outing, or wants to settle who pays whom.
+description: Plan a meet-up with a group of friends through Mattie - find a time everyone can make, read calendar screenshots the user shares, and split the costs afterwards. Use when the user wants to find a moment with friends, asks who can make it, shares a screenshot of a calendar for an outing, or wants to settle who pays whom. The tools can e-mail friends their links and the invite, and delete groups, requests, cost lists or the account.
 ---
 
 # Plan a meet-up with Mattie
@@ -16,7 +16,7 @@ Mattie's tools come from the `mattie` MCP server in this plugin. The first call 
 
 Calendars are read only after each person says yes on their own link, and consent covers one request. For a new search, start a new request.
 
-On that link each friend picks Google Calendar, Outlook (personal accounts) or Apple iCloud, or ticks the moments that suit them. For iCloud, the friend creates an app-specific password at account.apple.com (Sign-In and Security, App-Specific Passwords) and types it on Mattie's page. Never ask for an Apple ID password or app-specific password in the chat, and if someone pastes one, tell them not to share it here and to use the link instead. Many iPhone users actually keep their calendar in Google or Outlook (Settings, Calendar, Accounts); then that button is easier.
+On that link each friend picks Google Calendar or Outlook (personal accounts), each through its own sign-in page, or ticks the moments that suit them. Someone whose calendar is in iCloud (many iPhone users) can tick moments, or send a screenshot of their calendar that you enter (see below). Never ask anyone for a password in the chat, and if someone pastes one, tell them not to share it here.
 
 ## Language
 
@@ -36,6 +36,12 @@ Mattie never sees the image. You can fill in for a friend only while that friend
 
 After the outing, `start_costs` makes a cost list with one link for the group chat. Use `add_expense` for who paid how much for whom, `get_costs` for balances and who pays whom, and `record_payment` once someone has paid back. Mattie only keeps the score. It never moves money. Each person can add their own Tikkie or bunq.me link with `set_my_payment_link`.
 
-## Deleting data
+## Sending and deleting
 
-Tools that delete something (`delete_group`, `cancel_request`, `delete_cost_list`, `delete_my_account`) need a clear yes from the user first.
+Some tools reach other people or delete data. Say what will happen before you call them:
+
+- `request_availability` and `add_to_request` with `send_emails: true` e-mail each friend their personal link. Use it only when the user asks for e-mails; otherwise leave it off and give the user the group link.
+- When everyone on a request has answered, `get_request_status` or `submit_busy_times` makes Mattie e-mail everyone the invite for the best moment (once per request). Tell the user when a result says this happened.
+- `new_share_link` and `new_cost_link` make the old link stop working.
+- Tools that delete something (`delete_group`, `remove_group_member`, `cancel_request`, `remove_cost_entry`, `delete_cost_list`, `delete_my_account`) need a clear yes from the user first.
+- `record_payment` only writes down a repayment. Mattie never moves money.
