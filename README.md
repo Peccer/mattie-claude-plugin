@@ -83,7 +83,7 @@ Setup guide, troubleshooting and more examples: <https://mattie.taskmastergpt.nl
 What the plugin sends, and where:
 
 - **Only to Mattie** (`mattie.taskmastergpt.nl`), and only what a tool needs: group names, friends' names and e-mail addresses, the request window, busy times, and cost entries. Mattie never gets your conversation with Claude.
-- **Calendars:** a friend's calendar is read only after that friend says yes on their own link, for one request, and only free/busy (no titles, places or guests). Google Calendar and Outlook (personal accounts) work, through their own sign-in pages; Mattie never sees a password. Anyone else, such as an iPhone user with an iCloud calendar, ticks the moments that suit them or sends a screenshot. Shared availability is deleted within 72 hours.
+- **Calendars:** a friend's calendar is read only after that friend says yes on their own link, for one request, and only free/busy (no titles, places or guests). Google Calendar and Outlook (personal accounts) connect through Google's and Microsoft's own OAuth consent pages. Anyone else ticks the moments that suit them or sends a screenshot. Shared availability is deleted within 72 hours.
 - **Screenshots:** Claude reads them, not Mattie. Claude sends only the busy times you checked, never the image.
 - **Costs:** Mattie keeps the score and shows who pays whom. It never moves money. Cost lists are deleted 90 days after the last change.
 - **Delete everything:** ask Claude "delete my Mattie account", or go to Account on the website.
