@@ -16,7 +16,7 @@ Mattie's tools come from the `mattie` MCP server in this plugin. The first call 
 
 Calendars are read only after each person says yes on their own link, and consent covers one request. For a new search, start a new request.
 
-On that link each friend picks Google Calendar or Outlook (personal accounts), each through its own sign-in page, or ticks the moments that suit them. Someone whose calendar is in iCloud (many iPhone users) can tick moments, or send a screenshot of their calendar that you enter (see below). Never ask anyone for a password in the chat, and if someone pastes one, tell them not to share it here.
+On that link each friend picks Google Calendar or Outlook (personal accounts), each through its own sign-in page, or ticks the moments that suit them. Anyone else can tick moments, or send a screenshot of their calendar that you enter (see below).
 
 ## Language
 
